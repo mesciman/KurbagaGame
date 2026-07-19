@@ -147,7 +147,7 @@ export class PondGame {
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.08;
     this.renderer.shadowMap.enabled = this.detectHighQuality();
-    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    this.renderer.shadowMap.type = THREE.PCFShadowMap;
     this.renderer.domElement.setAttribute("aria-hidden", "true");
     this.ui.canvasHost.appendChild(this.renderer.domElement);
     this.scene.add(this.levelRoot);
