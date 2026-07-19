@@ -27,6 +27,8 @@ import type {
 const CELL = 1.28;
 const BASE_Y = 0.05;
 const MAX_DELTA = 1 / 20;
+const SINK_VISUAL_DURATION = 3.6;
+const SINK_FAIL_AFTER = 3.25;
 
 interface TileView {
   definition: TileDefinition;
@@ -118,6 +120,7 @@ export class PondGame {
   private queuedDirection: Direction | null = null;
   private invulnerableUntil = 0;
   private cameraTarget = new THREE.Vector3();
+  private cameraLookAhead = 3.15;
   private animationFrame = 0;
   private destroyed = false;
   private lastTime = 0;
@@ -616,7 +619,11 @@ export class PondGame {
       }
       const sinkingStart = this.sinkingStarts.get(key);
       if (sinkingStart !== undefined) {
-        const progress = THREE.MathUtils.clamp((time - sinkingStart) / 1.35, 0, 1);
+        const progress = THREE.MathUtils.clamp(
+          (time - sinkingStart) / SINK_VISUAL_DURATION,
+          0,
+          1,
+        );
         group.position.y = baseY - progress * 0.52;
         group.rotation.z = Math.sin(progress * Math.PI) * 0.12;
       }
@@ -801,7 +808,7 @@ export class PondGame {
     const started = this.sinkingStarts.get(key);
     if (
       started !== undefined &&
-      time - started > 1.18 &&
+      time - started > SINK_FAIL_AFTER &&
       time > this.invulnerableUntil
     ) {
       this.hitPlayer(true);
@@ -866,7 +873,10 @@ export class PondGame {
     this.audio.unlock();
     this.audio.play("ui");
     this.ui.showMenu(false);
-    this.loadLevel(0, true);
+    this.loadLevel(
+      Math.min(this.save.data.unlockedLevel, LEVELS.length - 1),
+      true,
+    );
   }
 
   private togglePause() {
@@ -1032,7 +1042,10 @@ export class PondGame {
   }
 
   private positionCamera(immediate = false, delta = 0.016) {
-    const forwardY = Math.min(this.level.height - 1, this.position.y + 3.15);
+    const forwardY = Math.min(
+      this.level.height - 1,
+      this.position.y + this.cameraLookAhead,
+    );
     const desired = new THREE.Vector3(
       this.frog.group.position.x * 0.1,
       0.2,
@@ -1057,6 +1070,7 @@ export class PondGame {
     const height = Math.max(1, this.root.clientHeight);
     this.renderer.setSize(width, height, false);
     const aspect = width / height;
+    this.cameraLookAhead = aspect < 0.8 ? 1.55 : aspect < 1.2 ? 2.3 : 3.15;
     const viewHeight = aspect < 0.8 ? 12.4 : aspect < 1.2 ? 10.2 : 8.8;
     this.camera.top = viewHeight / 2;
     this.camera.bottom = -viewHeight / 2;

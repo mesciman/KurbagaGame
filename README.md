@@ -41,6 +41,14 @@ Bir zıplama sürerken en fazla tek hareket girdisi sıraya alınır. Sekme arka
 
 Her bölüm `src/game/levels.ts` içinde veri olarak tanımlanır. Yeni bölüm eklemek için çekirdek oyun döngüsünü değiştirmek gerekmez.
 
+## Ekran görüntüleri
+
+| Masaüstü menü | Masaüstü oynanış | Mobil final bölümü |
+|---|---|---|
+| ![Masaüstü başlangıç menüsü](./screenshots/01-menu-desktop.png) | ![Sakin Gölet masaüstü oynanışı](./screenshots/02-gameplay-desktop.png) | ![Ayışığı Yolu mobil oynanışı](./screenshots/04-level-3-mobile.png) |
+
+Ek olarak [mobil kontrol görünümü](./screenshots/03-gameplay-mobile.png) ve [yolculuk tamamlandı ekranı](./screenshots/05-journey-complete-mobile.png) bulunur.
+
 ## Mimari
 
 - `app/`: sayfa kabuğu, metadata ve responsive arayüz stilleri
